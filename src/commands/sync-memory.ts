@@ -1,8 +1,32 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { homedir } from 'os';
 import { runScan } from './scan';
 import type { ScannedItem } from '../types';
+
+function findMemoryFile(): string | null {
+  const projectsDir = join(homedir(), '.claude', 'projects');
+  if (!existsSync(projectsDir)) return null;
+
+  const candidates: string[] = [];
+  try {
+    for (const dir of readdirSync(projectsDir)) {
+      const memoryPath = join(projectsDir, dir, 'memory', 'installed_skills_and_mcp.md');
+      if (existsSync(memoryPath)) candidates.push(memoryPath);
+      else {
+        // Also check for MEMORY.md (index file)
+        const indexPath = join(projectsDir, dir, 'memory', 'MEMORY.md');
+        if (existsSync(indexPath)) candidates.push(memoryPath);
+      }
+    }
+  } catch { return null; }
+
+  if (candidates.length === 1) return candidates[0];
+  // Prefer exact match over index-only match
+  const exact = candidates.filter(p => existsSync(p));
+  if (exact.length === 1) return exact[0];
+  return null;
+}
 
 const MARKER_START = '<!-- claude-mgr:managed -->';
 const MARKER_END = '<!-- /claude-mgr:managed -->';
@@ -51,8 +75,14 @@ export async function runSyncMemory(opts: { apply?: boolean; memoryPath?: string
   const scanResult = await runScan({ json: true });
   const newContent = generateMemoryContent(scanResult.items);
 
-  const defaultPath = join(homedir(), '.claude', 'projects', 'C--Users-34964', 'memory', 'installed_skills_and_mcp.md');
-  const memoryPath = opts.memoryPath ?? defaultPath;
+  const autoPath = findMemoryFile();
+  const memoryPath = opts.memoryPath ?? autoPath;
+
+  if (!memoryPath) {
+    console.error('No memory file found. Provide --path explicitly.');
+    console.error('Scanned ~/.claude/projects/*/memory/ but found no installed_skills_and_mcp.md');
+    process.exit(1);
+  }
 
   if (!opts.apply) {
     console.log('DRY-RUN mode. Use --apply to write changes.\n');

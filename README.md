@@ -5,33 +5,30 @@ Manage Claude Code skills, MCP servers, plugins, and hooks — all in one CLI.
 ## Install
 
 ```bash
-git clone https://github.com/34964/claude-mgr.git
+git clone https://github.com/ritaprieto900/claude-mgr.git
 cd claude-mgr
 npm install
 npm link
 claude-mgr init-skill
 ```
 
+Requirements: Node.js >= 18, [Claude Code](https://claude.ai/code) installed.
+
 ## Usage
 
 ```bash
-# Scan everything
-claude-mgr scan
+claude-mgr scan                   # full scan, color table
+claude-mgr scan --json            # JSON output
+claude-mgr scan --type mcp        # filter by type
 
-# JSON output (for scripting / Skill consumption)
-claude-mgr scan --json
+claude-mgr check                  # health check
+claude-mgr check --ping           # include MCP connectivity
 
-# Filter by type
-claude-mgr scan --type mcp
-
-# Health check
-claude-mgr check
-claude-mgr check --ping      # include MCP connectivity test
-
-# Sync to memory file
-claude-mgr sync-memory        # dry-run
-claude-mgr sync-memory --apply # write
+claude-mgr sync-memory            # dry-run preview
+claude-mgr sync-memory --apply    # write to memory file
 ```
+
+After `init-skill`, you can also trigger from within Claude Code: "看看我装了什么"
 
 ## What it scans
 
@@ -39,7 +36,7 @@ claude-mgr sync-memory --apply # write
 |--------|---------|
 | `settings.json` | enabled plugins, hooks, env vars (count only), permissions |
 | `installed_plugins.json` | plugin versions, commit SHAs, install paths |
-| `~/.claude/skills/` | skill directories (with source kind detection) |
+| `~/.claude/skills/` | skill directories with source kind detection |
 | `claude mcp list` | MCP server status |
 | `~/.skillhub/` + `~/.lobehub-market/` | external skill managers |
 

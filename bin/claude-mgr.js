@@ -6,15 +6,12 @@ import { dirname, join } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isWindows = process.platform === 'win32';
 
-const tsxName = isWindows ? 'tsx.cmd' : 'tsx';
-const tsxPath = join(__dirname, '..', 'node_modules', '.bin', tsxName);
+const tsxPath = join(__dirname, '..', 'node_modules', '.bin', 'tsx');
 const entryPath = join(__dirname, '..', 'src', 'index.ts');
+const args = [entryPath, ...process.argv.slice(2)];
 
-const child = spawn(tsxPath, [entryPath, ...process.argv.slice(2)], {
-  stdio: 'inherit',
-  shell: true,
-});
-
-child.on('exit', (code) => {
-  process.exit(code ?? 1);
-});
+if (isWindows) {
+  spawn('cmd.exe', ['/c', tsxPath, ...args], { stdio: 'inherit' });
+} else {
+  spawn(tsxPath, args, { stdio: 'inherit' });
+}

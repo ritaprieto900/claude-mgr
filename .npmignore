@@ -1,0 +1,6 @@
+test/
+skill/
+.github/
+*.test.ts
+vitest.config.ts
+tsconfig.json
