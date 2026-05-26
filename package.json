@@ -2,8 +2,9 @@
   "name": "claude-mgr",
   "version": "0.1.0",
   "description": "Manage Claude Code skills, MCPs, plugins, and hooks",
+  "type": "module",
   "bin": {
-    "claude-mgr": "./src/index.ts"
+    "claude-mgr": "./bin/claude-mgr.js"
   },
   "scripts": {
     "dev": "tsx src/index.ts",
