@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "plugins": {
+    "superpowers@superpowers-marketplace": [
+      {
+        "scope": "user",
+        "installPath": "/home/user/.claude/plugins/cache/superpowers-marketplace/superpowers/5.1.0",
+        "version": "5.1.0",
+        "installedAt": "2026-05-26T01:50:55.532Z",
+        "lastUpdated": "2026-05-26T01:50:55.532Z",
+        "gitCommitSha": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7"
+      }
+    ],
+    "claude-hud@claude-hud": [
+      {
+        "scope": "user",
+        "installPath": "/home/user/.claude/plugins/cache/claude-hud/claude-hud/0.1.0",
+        "version": "0.1.0",
+        "installedAt": "2026-05-25T00:43:12.602Z",
+        "lastUpdated": "2026-05-25T00:43:12.602Z",
+        "gitCommitSha": "be9902a594a78fbeab3d26fce28fcc96f320b90a"
+      }
+    ]
+  }
+}
