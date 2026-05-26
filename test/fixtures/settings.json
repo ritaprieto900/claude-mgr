@@ -1,0 +1,21 @@
+{
+  "enabledPlugins": {
+    "superpowers@superpowers-marketplace": true,
+    "claude-hud@claude-hud": false
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Write", "hooks": [{ "type": "command", "command": "echo done" }] }
+    ]
+  },
+  "env": {
+    "ANTHROPIC_MODEL": "deepseek-v4-pro",
+    "GITHUB_TOKEN": "ghp_secret"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "mcp__codegraph__*"
+    ]
+  }
+}
