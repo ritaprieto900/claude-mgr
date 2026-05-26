@@ -1,0 +1,23 @@
+{
+  "name": "claude-mgr",
+  "version": "0.1.0",
+  "description": "Manage Claude Code skills, MCPs, plugins, and hooks",
+  "bin": {
+    "claude-mgr": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "chalk": "^5.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  }
+}
